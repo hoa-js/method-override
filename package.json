@@ -1,0 +1,59 @@
+{
+  "name": "@hoajs/method-override",
+  "version": "0.1.0",
+  "description": "Method Override Middleware for Hoa.",
+  "main": "./dist/cjs/method-override.js",
+  "type": "module",
+  "module": "./dist/esm/method-override.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/esm/method-override.js",
+      "require": "./dist/cjs/method-override.js",
+      "default": "./dist/esm/method-override.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsup",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "prepublishOnly": "npm run lint && npm run test && npm run build",
+    "prepare": "husky"
+  },
+  "author": "nswbmw",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoa-js/method-override.git"
+  },
+  "keywords": [
+    "hoa",
+    "middleware",
+    "method-override",
+    "method",
+    "override"
+  ],
+  "devDependencies": {
+    "@commitlint/cli": "20.1.0",
+    "@commitlint/config-conventional": "20.0.0",
+    "eslint": "9.37.0",
+    "globals": "16.4.0",
+    "hoa": "*",
+    "husky": "9.1.7",
+    "jest": "30.2.0",
+    "neostandard": "0.12.2",
+    "tsup": "8.5.0"
+  },
+  "peerDependencies": {
+    "hoa": "*"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
