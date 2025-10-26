@@ -43,8 +43,8 @@ export function methodOverride (options = {}) {
     // Query parameter
     if (!method && sources.query) {
       const queryMethod = ctx.req.query?.[sources.query]
-      if (Array.isArray(queryMethod)) method = String(queryMethod[0] ?? '').toUpperCase()
-      else if (typeof queryMethod === 'string') method = queryMethod.toUpperCase()
+      if (typeof queryMethod === 'string') method = queryMethod.toUpperCase()
+      else if (Array.isArray(queryMethod)) method = String(queryMethod[0] ?? '').toUpperCase()
     }
 
     // FormData (multipart/urlencoded); read via clone() to avoid consuming original stream
